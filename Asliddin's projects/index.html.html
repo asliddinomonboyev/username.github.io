@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiberxavfsizlik | Oddiy HTML/CSS Sayt</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-image: url(back.jpg);
+            background-size: cover;
+            background-attachment: fixed;
+            color: #e5e7eb;
+        }
+
+        header {
+            background: rgba(2, 6, 23, 0.85);
+            padding: 28px 20px;
+            text-align: center;
+        }
+
+        nav {
+            background-color: #020617;
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #1f2937;
+        }
+
+        nav a {
+            color: #93c5fd;
+            margin: 0 14px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            padding: 30px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #020617;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            border: 1px solid #1f2937;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #1d4ed8;
+            color: #e5e7eb;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .cta {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 10px 16px;
+            background: #2563eb;
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .cta:hover {
+            opacity: 0.9;
+        }
+
+        footer {
+            background-color: #020617;
+            color: #9ca3af;
+            text-align: center;
+            padding: 16px;
+            border-top: 1px solid #1f2937;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Kiberxavfsizlik</h1>
+    <p><b>Onlayn xavfsizlik, himoya va eng yaxshi amaliyotlar</b></p>
+</header>
+
+
+<nav>
+    <a href="index.html">Bosh sahifa</a>
+    <a href="#topics">Mavzular</a>
+    <a href="#tips">Maslahatlar</a>
+</nav>
+
+<div class="container">
+
+    <a href="kiberxavfsizlik.html" style="text-decoration:none;color:inherit;">
+<section class="card">
+    <span class="badge">Nima uchun muhim?</span>
+    <h2>Kiberxavfsizlik nima?</h2>
+    <p>Kiberxavfsizlik — kompyuterlar, tarmoqlar va ma’lumotlarni ruxsatsiz kirish, hujumlar va zararli dasturlardan himoyalashdir.</p>
+</section>
+</a>
+
+        
+    </section>
+
+    <!-- MAVZULAR -->
+    <section class="grid" id="topics" style="margin-top:20px;">
+
+        <a href="asoslar.html" style="text-decoration:none;color:inherit;">
+            <div class="card">
+                <span class="badge">Asoslar</span>
+                <h3>Kuchli parollar</h3>
+                <p>Qanday qilib xavfsiz parol yaratish?</p>
+            </div>
+        </a>
+
+        <a href="tahdidlar.html" style="text-decoration:none;color:inherit;">
+            <div class="card">
+                <span class="badge">Tahdidlar</span>
+                <h3>Phishing</h3>
+                <p>Soxta xabarlar va aldovlar.</p>
+            </div>
+        </a>
+
+        <a href="himoya.html" style="text-decoration:none;color:inherit;">
+            <div class="card">
+                <span class="badge">Himoya</span>
+                <h3>Antivirus va Firewall</h3>
+                <p>Tizimni qanday himoyalash kerak?</p>
+            </div>
+        </a>
+
+    </section>
+
+    <!-- MASLAHATLAR -->
+    <section class="card" id="tips" style="margin-top:20px;">
+        <span class="badge">Amaliy</span>
+        <h2>Tezkor maslahatlar</h2>
+        <ul>
+            <li>Ikki bosqichli tasdiqlashni yoqing (2FA)</li>
+            <li>Noma’lum havolalarga bosmang</li>
+            <li>Dasturlarni faqat ishonchli manbadan yuklang</li>
+        </ul>
+    </section>
+
+    <!-- PAROL TEKSHIRISH -->
+    <section class="card" style="margin-top:20px;">
+        <span class="badge">JavaScript</span>
+        <h2>Parol kuchini tekshirish</h2>
+        <input type="password" id="password" placeholder="Parolni kiriting"
+            style="padding:10px;width:100%;max-width:320px;border-radius:8px;border:1px solid #1f2937;background:#020617;color:#e5e7eb;">
+        <p id="result" style="margin-top:10px;font-weight:bold;"></p>
+    </section>
+
+</div>
+
+<footer>
+    <p>© 2026 Kiberxavfsizlik | Creator: Asliddin Omonboyev</p>
+</footer>
+
+<script>
+const passwordInput = document.getElementById('password');
+const result = document.getElementById('result');
+
+function checkPasswordStrength(password) {
+    let strength = 0;
+
+    if (password.length >= 6) strength++;           // Uzunligi 6+ belgilar
+    if (/[A-Z]/.test(password)) strength++;        // Katta harf
+    if (/[a-z]/.test(password)) strength++;        // Kichik harf
+    if (/[0-9]/.test(password)) strength++;        // Raqam
+    if (/[\W_]/.test(password)) strength++;        // Maxsus belgi
+
+    return strength;
+}
+
+passwordInput.addEventListener('input', () => {
+    const password = passwordInput.value;
+    const strength = checkPasswordStrength(password);
+
+    if (password.length === 0) {
+        result.textContent = '';
+    } 
+    else if (strength <= 2) {
+        result.textContent = '🔴 Parol kuchsiz';
+        result.style.color = '#f87171';
+    } 
+    else if (strength <= 4) {
+        result.textContent = '🟡 Parol o‘rtacha';
+        result.style.color = '#facc15';
+    } 
+    else if (
+        strength === 5 && 
+        password.length >= 8 &&             // kuchli parol uchun uzunlik
+        /[A-Z]/.test(password) &&
+        /[a-z]/.test(password) &&
+        /[0-9]/.test(password) &&
+        /[\W_]/.test(password)
+    ) {
+        result.textContent = '🟢 Parol kuchli';
+        result.style.color = '#4ade80';
+    } 
+    else {
+        // 5 ball, lekin kuchli shartlar yetarli bo‘lmasa ham o‘rtacha
+        result.textContent = '🟡 Parol o‘rtacha';
+        result.style.color = '#facc15';
+    }
+});
+</script>
+
+</body>
+</html>
